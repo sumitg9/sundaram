@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sundaram — *"The beauty of devotion"*
 
-## Getting Started
+Official brand showcase, manufacturing overview, dynamic product catalogue, and wholesale/distributor portal for **Sundaram**, an incense stick (agarbatti) manufacturing and distribution brand.
 
-First, run the development server:
+## Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Frontend:** Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, Framer Motion, Lucide React
+- **Forms & Validation:** React Hook Form, Zod, Sonner
+- **Backend & Database:** Supabase PostgreSQL, Supabase Auth (`@supabase/ssr`), Row Level Security (RLS), Supabase Storage
+- **PDF Catalogue:** Dynamic A4 PDF generation via `pdf-lib` (`/api/catalogue/pdf`)
+- **Deployment Target:** Vercel + Supabase Hosted Backend
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Key Routes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Public Website
+- `/` — Brand Homepage (Parallax hero, 4 fragrance categories, featured/bestseller/new arrival products, manufacturing intro, why choose us, wholesale partnership CTA, testimonials, newsletter)
+- `/products` — Dynamic searchable, filterable, sortable, paginated product catalogue with Quick View & Enquire Now modals
+- `/categories/[slug]` — Category showcase pages (`meditative-sacred`, `floral-essence`, `calming-wellness`, `exotic-woody`)
+- `/products/[slug]` — Product details page with gallery, SKU, specifications, pack sizes, variants, configurable wholesale supply block, related products, and pre-filled enquiry form
+- `/manufacturing` — Manufacturing & Quality Assurance showcase (editable via CMS)
+- `/about` — Brand story, mission, vision, heritage, values, commitment & future
+- `/why-choose-us` — Retail & wholesale partner strengths
+- `/wholesale` — B2B Wholesale & Distributor Portal + full B2B enquiry form
+- `/contact` — Contact info, WhatsApp trade link, map embed, and inquiry form
+- `/api/catalogue/pdf` — Live downloadable PDF product catalogue
+- `/sitemap.xml` & `/robots.txt` — Dynamic SEO sitemap & crawler rules
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Secure Admin & CRM (`/admin`)
+- `/admin/login` — Staff authentication
+- `/admin` — Overview KPIs, 6-month enquiry trends, recent enquiries & product updates
+- `/admin/products` — Full Product CRUD, multi-image upload/reorder/primary select, wholesale visibility controls, SEO metadata, and Super-Admin-only internal notes
+- `/admin/categories` — Categories & subcategories CRUD with guarded deletion
+- `/admin/enquiries` — Internal CRM (search, type/status/date filters, status pipeline, lead assignment, internal notes, CSV export)
+- `/admin/content` — CMS editor for homepage sections, manufacturing stages, testimonials, contact settings, social URLs, and SEO defaults
+- `/admin/catalogue` — PDF catalogue preview & export summary
+- `/admin/users` — Super Admin staff account creation & role assignment (`super_admin`, `content_manager`, `sales_manager`)
 
-## Learn More
+## Guides
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Installation & Deployment Guide](./docs/INSTALLATION_AND_DEPLOYMENT.md)
+- [Admin Setup & Role Guide](./docs/ADMIN_SETUP_GUIDE.md)
+- [Environment Variables Example](./.env.example)
+- [Database Migrations](./supabase/migrations/)
