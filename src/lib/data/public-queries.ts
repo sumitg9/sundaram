@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient as createClient } from "@/lib/supabase/public";
 import { getSupabaseEnv } from "@/lib/supabase/config";
 import type {
   BusinessContactSettings,
@@ -63,7 +63,7 @@ export async function getPublishedCategories(): Promise<Category[]> {
     }));
   }
 
-  const supabase = await createClient();
+  const supabase = createClient();
   if (!supabase) return SEED_CATEGORIES;
 
   const { data, error } = await supabase
@@ -118,7 +118,7 @@ export async function getPublishedProducts(
   let allProducts: Product[] | null = null;
 
   if (isConfigured) {
-    const supabase = await createClient();
+    const supabase = createClient();
     if (supabase) {
       const { data, error } = await supabase
         .from("products")
@@ -229,7 +229,7 @@ export async function getHomepageSections(): Promise<
   const { isConfigured } = getSupabaseEnv();
   if (!isConfigured) return SEED_HOMEPAGE_SECTIONS;
 
-  const supabase = await createClient();
+  const supabase = createClient();
   if (!supabase) return SEED_HOMEPAGE_SECTIONS;
 
   const { data, error } = await supabase
@@ -254,7 +254,7 @@ export async function getManufacturingCapabilities(): Promise<
   const { isConfigured } = getSupabaseEnv();
   if (!isConfigured) return SEED_MANUFACTURING;
 
-  const supabase = await createClient();
+  const supabase = createClient();
   if (!supabase) return SEED_MANUFACTURING;
 
   const { data, error } = await supabase
@@ -274,7 +274,7 @@ export async function getApprovedTestimonials(): Promise<Testimonial[]> {
   const { isConfigured } = getSupabaseEnv();
   if (!isConfigured) return SEED_TESTIMONIALS;
 
-  const supabase = await createClient();
+  const supabase = createClient();
   if (!supabase) return SEED_TESTIMONIALS;
 
   const { data, error } = await supabase
@@ -304,7 +304,7 @@ export async function getPublicSiteSettings(): Promise<{
   const { isConfigured } = getSupabaseEnv();
   if (!isConfigured) return defaults;
 
-  const supabase = await createClient();
+  const supabase = createClient();
   if (!supabase) return defaults;
 
   const { data, error } = await supabase
